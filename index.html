@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1445">
+<meta name="description" content="Moths have stolen the stars. Fly the last lit lantern and win them back.">
+<title>Mothfall</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;800&family=Macondo&family=Macondo+Swash+Caps&display=swap" rel="stylesheet">
+<style>
+  /* An old star chart: midnight paper, gold double rules with notched corners, lamp-lit main buttons. */
+  :root { --ink: #120c33; --paper: #141c56; --paper2: #0d1240; --gold: #f7dc9a; --lamp: #ffc24d; --cream: #fff3d1; --soft: #b9c0ee; --rose: #ff8fa0;
+    --frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23f7dc9a'%3E%3Cpath d='M20 2H70A18 18 0 0 0 88 20V70A18 18 0 0 0 70 88H20A18 18 0 0 0 2 70V20A18 18 0 0 0 20 2Z' stroke-width='2.500'/%3E%3Cpath d='M25 8H65A18 18 0 0 0 82 25V65A18 18 0 0 0 65 82H25A18 18 0 0 0 8 65V25A18 18 0 0 0 25 8Z' stroke-opacity='.5'/%3E%3C/g%3E%3Cg fill='%23f7dc9a'%3E%3Ccircle cx='7' cy='7' r='3'/%3E%3Ccircle cx='83' cy='7' r='3'/%3E%3Ccircle cx='7' cy='83' r='3'/%3E%3Ccircle cx='83' cy='83' r='3'/%3E%3C/g%3E%3C/svg%3E"); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0c1445; color: var(--cream); font: 500 17px/1.3 "Alegreya Sans", system-ui, sans-serif;
+    touch-action: none; overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
+  [hidden] { display: none !important; }
+  h1, h2 { margin: 0; text-align: center; font-weight: 400; color: var(--gold); font-family: "Macondo Swash Caps", Macondo, serif; text-wrap: balance; }
+  h1 { font-size: 3.9rem; line-height: 1; color: var(--lamp); text-shadow: 0 0 28px rgb(255 170 60 / .65), 0 3px 0 var(--ink); } h2 { font-size: 2.1rem; line-height: 1.1; }
+  p { margin: 0; text-align: center; text-wrap: balance; }
+  button, a.btn { --line: var(--gold); font: 1.25rem/1.1 Macondo, serif; color: var(--cream); min-height: 48px; min-width: 48px; padding: 7px 14px; border: 1.5px solid rgb(247 220 154 / .65); border-radius: 12px; background: rgb(38 50 132 / .75); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  button:hover, a.btn:hover { background: rgb(54 68 164 / .85); } button:active, a.btn:active { transform: scale(.97); }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  button:disabled { opacity: .45; }
+  button svg, a.btn svg { width: 27px; height: 27px; flex: none; pointer-events: none; }
+  .primary, .primary:hover { --line: #4a2205; background: radial-gradient(circle at 50% 120%, #ffeaa6, var(--lamp) 65%); color: #3a1a05; border-color: #ffeebb; box-shadow: 0 0 22px rgb(255 180 70 / .4); }
+
+  #ui { position: fixed; inset: 0; display: flex; overflow-y: auto; touch-action: pan-y; background: rgb(8 8 40 / .45);
+    padding: calc(max(10px, env(safe-area-inset-top)) + 50px) max(14px, env(safe-area-inset-right)) calc(max(14px, env(safe-area-inset-bottom))) max(14px, env(safe-area-inset-left)); }
+  .panel { margin: auto; width: min(100%, 390px); display: flex; flex-direction: column; gap: 11px; border: 24px solid transparent; border-image: var(--frame) 26 / 26px; background: linear-gradient(var(--paper), var(--paper2)) padding-box; background-clip: padding-box; position: relative; isolation: isolate; }
+  .panel::before { content: ""; position: absolute; inset: -18px; z-index: -1; background: linear-gradient(var(--paper), var(--paper2)); 
+    mask: radial-gradient(circle at 0 0, #0000 14px, #000 15px) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, #0000 14px, #000 15px) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 14px, #000 15px) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 14px, #000 15px) 100% 100% / 51% 51% no-repeat; }
+  .panel.main { border-image: none; background: none; width: min(100%, 360px); } .panel.main::before { display: none; }
+  .panel.main .primary { font-size: 1.6rem; min-height: 60px; }
+  .row { display: flex; gap: 9px; } .row > * { flex: 1; padding-inline: 6px; }
+  .flag { --line: var(--gold); position: fixed; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); color: var(--gold); padding: 6px; }
+  .dim { color: var(--soft); } .big { font: 3rem/1 Macondo, serif; color: var(--lamp); } .good { color: var(--lamp); font-weight: 800; }
+  .seed { user-select: all; -webkit-user-select: all; color: var(--cream); }
+  .stuck { position: sticky; bottom: 0; z-index: 2; }
+  input { font: inherit; font-size: 18px; min-height: 48px; width: 100%; text-align: center; border-radius: 12px; border: 1.5px solid var(--gold); padding: 8px 12px; background: #090d33; color: var(--cream); user-select: text; -webkit-user-select: text; }
+  ol { list-style: none; margin: 0; padding: 4px 0; } li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; border-bottom: 1px dotted rgb(247 220 154 / .35); } li.me { background: rgb(255 194 77 / .2); color: var(--lamp); font-weight: 800; }
+  .chart { width: 100%; max-height: 92px; } .chart text { font: 11px "Alegreya Sans"; fill: var(--soft); text-anchor: middle; }
+  .gift { flex-direction: row; justify-content: flex-start; text-align: left; gap: 13px; padding: 10px 13px; min-height: 86px; } .gift svg { width: 46px; height: 46px; }
+  .gift b { display: block; font: 1.3rem/1.1 Macondo, serif; color: var(--lamp); } .gift small { display: block; font: 500 1rem/1.22 "Alegreya Sans", sans-serif; } .gift .pair { color: #8be8cf; font-weight: 800; margin-top: 3px; }
+  .owned { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; } .owned span { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgb(247 220 154 / .4); border-radius: 9px; } .owned svg { width: 25px; height: 25px; } .owned i { position: absolute; right: -3px; bottom: -4px; font: 800 .78rem/1 "Alegreya Sans"; background: var(--lamp); color: var(--ink); border-radius: 7px; padding: 2px 5px; }
+  .moths { display: grid; grid-template-columns: 44px 1fr; gap: 6px 11px; align-items: center; text-align: left; } .moths img { width: 48px; height: 48px; margin: -3px; } .moths svg { width: 36px; height: 36px; justify-self: center; }
+
+  #hud { position: fixed; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; gap: 10px; pointer-events: none; padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); text-shadow: 0 2px 0 var(--ink), 0 0 6px var(--ink); }
+  #pauseBtn { pointer-events: auto; padding: 6px; background: rgb(18 12 51 / .55); }
+  #scoreBox { flex: 1; font: 1.7rem/1 Macondo, serif; padding-top: 3px; } #scoreBox small { display: block; font: 800 .95rem/1.2 "Alegreya Sans"; color: var(--gold); } #mult { color: var(--lamp); }
+  #flames { display: flex; gap: 1px; padding-top: 2px; } #flames svg { width: 24px; height: 28px; --line: #120c33; } #flames svg.out { opacity: .5; filter: grayscale(1) brightness(.55); }
+  #bossBar { position: absolute; top: calc(max(8px, env(safe-area-inset-top)) + 54px); left: 50%; translate: -50%; width: min(76%, 430px); text-align: center; font: 1.05rem/1.2 Macondo, serif; } #bossBar div { height: 11px; border: 1.5px solid var(--gold); border-radius: 7px; background: var(--ink); overflow: hidden; } #bossBar i { display: block; height: 100%; background: linear-gradient(#ff9fb0, #d6305f); transition: width .15s; }
+  #banner, #tip { position: fixed; left: 0; right: 0; text-align: center; pointer-events: none; text-shadow: 0 2px 0 var(--ink), 0 0 12px var(--ink); padding: 0 22px; text-wrap: balance; }
+  #banner { top: 34%; font: 2.9rem/1.05 "Macondo Swash Caps", Macondo, serif; color: var(--gold); transition: opacity .3s; } #banner small { display: block; font: 800 1.15rem/1.3 "Alegreya Sans"; color: var(--cream); }
+  #tip { top: 61%; font-weight: 800; font-size: 1.15rem; transition: opacity .3s; } #tip span { display: inline-block; background: rgb(18 12 51 / .82); border: 1.5px solid var(--gold); border-radius: 14px; padding: 7px 15px; max-width: 360px; }
+  #tip:empty, #banner:empty { opacity: 0; } #tip:empty { display: none; }
+
+  body #arcade-suggest { background: linear-gradient(var(--paper), var(--paper2)); color: var(--cream); border: 2px solid var(--gold); } body #arcade-suggest h2 { color: var(--gold); } body #arcade-suggest p { color: var(--soft); } body #arcade-suggest .as-note { color: var(--lamp); }
+  body #arcade-suggest .as-kind label { background: #26327f; } body #arcade-suggest .as-kind label:has(input:checked) { background: var(--lamp); color: var(--ink); } body #arcade-suggest textarea { background: #090d33; border-color: var(--gold); color: var(--cream); } body #arcade-suggest .as-close { background: #26327f; color: var(--cream); } body #arcade-suggest .as-send { background: var(--lamp); color: var(--ink); }
+
+  @media (orientation: landscape) { #bossBar { top: 8px; width: 42%; } }
+  @media (orientation: landscape) and (min-height: 640px) { #scoreBox { font-size: 2.3rem; } #scoreBox small { font-size: 1.2rem; } #flames svg { width: 32px; height: 37px; } #bossBar { font-size: 1.4rem; } }
+  @media (max-height: 560px) {
+    #ui { padding-top: 10px; padding-inline: max(66px, env(safe-area-inset-left)); } .panel { width: min(100%, 640px); gap: 8px; border-width: 20px; } h1 { font-size: 2.7rem; } h2 { font-size: 1.6rem; } .big { font-size: 2.1rem; }
+    .panel.main { width: min(100%, 520px); display: grid; grid-template-columns: 1fr 1fr; } .panel.main > h1, .panel.main > p, .panel.main > .row, .panel.main > .wide { grid-column: 1 / -1; } .panel.main .primary { min-height: 50px; font-size: 1.35rem; }
+    .gifts { display: flex; gap: 9px; } .gift { flex: 1; flex-direction: column; text-align: center; justify-content: flex-start; padding: 8px 6px; gap: 5px; } .gift svg { width: 34px; height: 34px; } .gift small { font-size: .93rem; line-height: 1.15; }
+    .panel.settings { display: grid; grid-template-columns: 1fr 1fr; } .panel.settings > h2, .panel.settings > p, .panel.settings > .row, .panel.settings > .primary { grid-column: 1 / -1; }
+    .moths { grid-template-columns: 40px 1fr 40px 1fr; } .chart { max-height: 62px; }
+    #banner { top: 36%; font-size: 2.1rem; } #tip { top: 60%; } }
+  .gifts { gap: 10px; } @media (min-height: 561px) { .gifts { display: flex; flex-direction: column; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Night sky. Drag to steer the lantern, tap to gather or spread your stars."></canvas>
+<div id="hud" hidden>
+  <button id="pauseBtn" aria-label="Pause"></button>
+  <div id="scoreBox"><span id="score">0</span><small><span id="mult"></span> <span id="where"></span></small></div>
+  <div id="flames" role="img"></div>
+  <div id="bossBar" hidden><span id="bossName"></span><div><i></i></div></div>
+</div>
+<div id="banner" aria-live="polite"></div>
+<div id="tip" aria-live="polite"></div>
+<div id="ui"><div class="panel" id="panel"></div><button class="flag" data-arcade-suggest aria-label="Send a suggestion"></button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="js/arcade.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/view.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
